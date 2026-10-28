@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     "Mandwa jetty resorts",
   ],
   icons: {
-    icon: "/images/saya-logo.jpg",
-    apple: "/images/saya-logo.jpg",
+    icon: "/images/saya-logo.png",
+    apple: "/images/saya-logo.png",
   },
 };
 

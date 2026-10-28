@@ -47,20 +47,18 @@ Please share current tariff and photos.`;
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 md:mt-8">
-            <div className="flex items-center gap-3 rounded-full border border-forest-gold/30 bg-white/70 px-3.5 py-1.5 backdrop-blur-md shadow-soft">
-              <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-forest-gold/40">
-                <img
-                  src={property.logo}
-                  alt="Saya Forest Resort Logo"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+            <div className="flex items-center gap-3.5 rounded-full border border-forest-gold/30 bg-white/70 px-4 py-2 backdrop-blur-md shadow-soft">
+              <img
+                src={property.logo}
+                alt="Saya Forest Resort Logo"
+                className="h-7 w-auto object-contain"
+              />
               <div className="flex flex-col text-left">
                 <span className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest-gold-ink">
-                  Saya Forest Resort · Alibaug
+                  Sanctuary Reservations
                 </span>
                 <span className="text-xs font-semibold text-forest-dark">
-                  Direct Sanctuary Reservations
+                  Alibaug, Maharashtra
                 </span>
               </div>
             </div>
@@ -103,16 +101,12 @@ Please share current tariff and photos.`;
 
           <div className="container-page absolute inset-x-0 bottom-16 flex flex-col gap-5 md:bottom-20 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-wrap gap-2.5">
-              <a href="#world" className="btn btn-gold btn-sm">
-                <span>3D World Tour</span>
-                <ArrowDownRight size={14} className="arrow-down-right" />
-              </a>
-              <a href="#chalets" className="btn btn-glass btn-sm">
+              <a href="#chalets" className="btn btn-gold btn-sm">
                 <span>Explore the chalet</span>
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>
-              <a href="#rooms" className="btn btn-outline-light btn-sm">
-                View all stays
+              <a href="#rooms" className="btn btn-glass btn-sm">
+                View all 5 stays
               </a>
             </div>
             <p className="text-xs font-medium text-white/90 md:text-right md:text-sm">

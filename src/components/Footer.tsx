@@ -8,22 +8,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 pb-16 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-forest-gold/40 shadow-soft">
-                <img
-                  src={property.logo}
-                  alt="Saya Forest Resort Logo"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-3xl font-semibold leading-none tracking-[-0.04em] text-white">
-                  Saya
-                </span>
-                <span className="mt-1 text-[0.625rem] font-semibold uppercase leading-none tracking-[0.25em] text-forest-gold">
-                  Forest Resort · Alibaug
-                </span>
-              </div>
+            <div>
+              <img
+                src={property.logo}
+                alt="Saya Forest Resort Logo"
+                className="h-20 w-auto object-contain drop-shadow-[0_2px_14px_rgba(194,157,89,0.25)]"
+              />
             </div>
             <p className="label text-forest-gold-soft">{property.location}</p>
             <p className="body-sm max-w-sm text-white/70">{property.taglineLong}</p>

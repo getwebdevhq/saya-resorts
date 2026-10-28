@@ -1,6 +1,5 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import ScrollWorld from "@/components/ScrollWorld";
 import Story from "@/components/Story";
 import ChaletShowcase from "@/components/ChaletShowcase";
 import Rooms from "@/components/Rooms";
@@ -16,7 +15,6 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
-        <ScrollWorld />
         <Story />
         <ChaletShowcase />
         <Rooms />
