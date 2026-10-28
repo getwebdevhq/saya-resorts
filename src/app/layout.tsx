@@ -30,6 +30,10 @@ export const metadata: Metadata = {
     "4BHK villa Alibaug",
     "Mandwa jetty resorts",
   ],
+  icons: {
+    icon: "/images/saya-logo.jpg",
+    apple: "/images/saya-logo.jpg",
+  },
 };
 
 export default function RootLayout({

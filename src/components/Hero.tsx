@@ -46,7 +46,41 @@ Please share current tariff and photos.`;
             </p>
           </div>
 
-          <h1 className="mt-6 md:mt-10">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 md:mt-8">
+            <div className="flex items-center gap-3 rounded-full border border-forest-gold/30 bg-white/70 px-3.5 py-1.5 backdrop-blur-md shadow-soft">
+              <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-forest-gold/40">
+                <img
+                  src={property.logo}
+                  alt="Saya Forest Resort Logo"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col text-left">
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest-gold-ink">
+                  Saya Forest Resort · Alibaug
+                </span>
+                <span className="text-xs font-semibold text-forest-dark">
+                  Direct Sanctuary Reservations
+                </span>
+              </div>
+            </div>
+            <div className="hidden sm:flex items-center gap-3 text-xs font-medium text-forest-muted">
+              <a
+                href={waLink("Hi Saya Forest Resort! I would like to check availability.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-semibold text-forest-moss hover:underline"
+              >
+                <span>WhatsApp: {property.phone}</span>
+              </a>
+              <span>·</span>
+              <a href={`mailto:${property.email}`} className="hover:underline">
+                {property.email}
+              </a>
+            </div>
+          </div>
+
+          <h1 className="mt-4 md:mt-6">
             <span className="wordmark" aria-hidden="true">
               Saya
             </span>
@@ -69,12 +103,16 @@ Please share current tariff and photos.`;
 
           <div className="container-page absolute inset-x-0 bottom-16 flex flex-col gap-5 md:bottom-20 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-wrap gap-2.5">
-              <a href="#chalets" className="btn btn-gold btn-sm">
+              <a href="#world" className="btn btn-gold btn-sm">
+                <span>3D World Tour</span>
+                <ArrowDownRight size={14} className="arrow-down-right" />
+              </a>
+              <a href="#chalets" className="btn btn-glass btn-sm">
                 <span>Explore the chalet</span>
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>
-              <a href="#rooms" className="btn btn-glass btn-sm">
-                View all 5 stays
+              <a href="#rooms" className="btn btn-outline-light btn-sm">
+                View all stays
               </a>
             </div>
             <p className="text-xs font-medium text-white/90 md:text-right md:text-sm">

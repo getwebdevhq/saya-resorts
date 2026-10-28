@@ -11,9 +11,10 @@ export const property = {
     "A serene forest sanctuary in Alibaug. Every room opens up to living forest vistas, crowned by our signature Forest Chalets.",
   location: "Alibaug, Maharashtra",
   address: "Saya Forest Resort, Chondi-Kihim Road, Alibaug, Maharashtra 402201",
-  phone: "+91 98765 43210",
-  whatsappNumber: "919876543210",
-  email: "stay@sayaforestresort.com",
+  phone: "+91 98199 78008",
+  whatsappNumber: "919819978008",
+  email: "Connect@sayaforestresort.com",
+  logo: "/images/saya-logo.jpg",
   mapsEmbedSrc:
     "https://www.google.com/maps?q=Alibaug,Maharashtra&output=embed",
   mapsLink: "https://maps.google.com/?q=Alibaug,Maharashtra",
@@ -27,6 +28,7 @@ export function waLink(message: string) {
 
 // Short labels so the pill navigation fits on one line at every width.
 export const nav = [
+  { label: "3D World", href: "#world" },
   { label: "Story", href: "#story" },
   { label: "Chalets", href: "#chalets" },
   { label: "Stays", href: "#rooms" },
@@ -383,3 +385,114 @@ export const nearbyPlaces = [
     detail: "Watersports, coastal shacks, and long white sand stretch",
   },
 ];
+
+export type ScrollWorldScene = {
+  id: string;
+  label: string;
+  chapter: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  accent: string;
+  still: string;
+  clip?: string;
+  tags: string[];
+  cta?: {
+    primary: { label: string; href: string };
+    secondary?: { label: string; href: string };
+  };
+};
+
+export const scrollWorldScenes: ScrollWorldScene[] = [
+  {
+    id: "canopy-arrival",
+    label: "Canopy Arrival",
+    chapter: "01",
+    eyebrow: "Alibaug Forest Sanctuary",
+    title: "Where the forest canopy cradles quiet luxury.",
+    body: "Just 35–40 minutes from Mandwa Jetty. Cross the gateway of living teak and mango groves, leaving urban rush behind for pure sanctuary silence.",
+    accent: "#c29d59",
+    still: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1800&auto=format&fit=crop",
+    tags: ["35 Mins from Mandwa", "Ancient Forest Grove", "Zero City Noise"],
+    cta: {
+      primary: { label: "Explore The Realm", href: "#world" },
+      secondary: {
+        label: "Reserve A Stay",
+        href: waLink("Hi Saya Forest Resort! I would like to inquire about room availability."),
+      },
+    },
+  },
+  {
+    id: "forest-chalet",
+    label: "The Forest Chalet",
+    chapter: "02",
+    eyebrow: "Crown Jewel • Highest Category",
+    title: "Suspended amidst living tree branches.",
+    body: "Our architectural masterpiece. Elevated on timber stilts among ancient foliage with 360° glass walls, private cantilevered sundeck, and open-air soaking tub.",
+    accent: "#d8b87a",
+    still: "https://images.unsplash.com/photo-1652103714768-5648e7aac5a8?q=80&w=1800&auto=format&fit=crop",
+    tags: ["Panoramic Glass Walls", "Cantilevered Timber Deck", "Open-Air Soaking Tub", "24/7 Butler"],
+    cta: {
+      primary: { label: "Discover Chalet", href: "#chalets" },
+      secondary: {
+        label: "Book Chalet on WhatsApp",
+        href: waLink("Hi! I am interested in reserving the Forest Chalet at Saya Forest Resort."),
+      },
+    },
+  },
+  {
+    id: "grand-villa",
+    label: "Grand Villa 4BHK",
+    chapter: "03",
+    eyebrow: "Private Family Estate",
+    title: "3,200 sq.ft of secluded grandeur.",
+    body: "Four ensuite master bedrooms, double-height living parlor, and a private forest lawn curated for family milestones and celebrations.",
+    accent: "#8ea895",
+    still: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1800&auto=format&fit=crop",
+    tags: ["4 Ensuite Bedrooms", "Private Lawn Lounge", "Dedicated Villa Attendant", "Up to 10 Guests"],
+    cta: {
+      primary: { label: "View Villa Details", href: "#room-villa-4bhk" },
+      secondary: {
+        label: "Reserve 4BHK Villa",
+        href: waLink("Hi! I would like to enquire about the 4BHK Villa at Saya Forest Resort."),
+      },
+    },
+  },
+  {
+    id: "canopy-pool-bistro",
+    label: "Waters & Dining",
+    chapter: "04",
+    eyebrow: "Gastronomy & Rejuvenation",
+    title: "Dappled light across turquoise waters.",
+    body: "Immerse in the canopy pool under towering teak foliage, then savor wood-fired coastal grills, fresh Konkani seafood, and organic farm greens at the Bistro.",
+    accent: "#38bdf8",
+    still: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1800&auto=format&fit=crop",
+    tags: ["Canopy Pool", "Coastal Konkani Bistro", "Wood-fired Grills"],
+    cta: {
+      primary: { label: "Explore Amenities", href: "#experience" },
+      secondary: {
+        label: "View Culinary Menu",
+        href: waLink("Hi! Please share the dining menu and pool timings for Saya Forest Resort."),
+      },
+    },
+  },
+  {
+    id: "starlit-bonfire",
+    label: "Starlit Evenings",
+    chapter: "05",
+    eyebrow: "Evenings Under The Canopy",
+    title: "Firelight, quiet acoustics, and starry skies.",
+    body: "As twilight blankets the trees, gather around stone fire pits. Far away from city glare, the Alibaug night sky unfolds in crystal brilliance.",
+    accent: "#f59e0b",
+    still: "https://images.unsplash.com/photo-1595600984886-c47f639dac1c?q=80&w=1800&auto=format&fit=crop",
+    tags: ["Stone Fire Pits", "Acoustic Evenings", "Dark-Sky Stargazing", "Bespoke Celebrations"],
+    cta: {
+      primary: { label: "Plan Your Escape", href: "#contact" },
+      secondary: {
+        label: "WhatsApp Front Desk",
+        href: waLink("Hi! I want to check availability for this weekend at Saya Forest Resort."),
+      },
+    },
+  },
+];
+

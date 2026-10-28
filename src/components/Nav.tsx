@@ -57,18 +57,27 @@ export default function Nav() {
       }`}
     >
       <div className="container-page flex items-center justify-between gap-6">
-        {/* Brand lockup */}
+        {/* Brand lockup with original logo */}
         <a
           href="#home"
           aria-label="Saya Forest Resort, Alibaug — back to top"
-          className="flex items-baseline gap-2.5"
+          className="group flex items-center gap-3"
         >
-          <span className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.05em] text-forest-dark">
-            Saya
-          </span>
-          <span className="hidden text-[0.625rem] font-semibold uppercase leading-none tracking-[0.22em] text-forest-light sm:block">
-            Forest Resort
-          </span>
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-forest-gold/40 shadow-soft transition-transform duration-300 group-hover:scale-105">
+            <img
+              src={property.logo}
+              alt="Saya Forest Resort Emblem"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-display text-xl font-semibold leading-tight tracking-[-0.03em] text-forest-dark transition-colors group-hover:text-forest-moss sm:text-2xl">
+              Saya
+            </span>
+            <span className="text-[0.6rem] font-semibold uppercase leading-none tracking-[0.25em] text-forest-gold-ink">
+              Forest Resort · Alibaug
+            </span>
+          </div>
         </a>
 
         {/* Section pills */}

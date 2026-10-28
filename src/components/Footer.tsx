@@ -7,26 +7,43 @@ export default function Footer() {
       <div className="container-page">
         <div className="grid grid-cols-1 gap-12 pb-16 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
-          <div className="space-y-5 lg:col-span-5">
-            <div className="flex items-baseline gap-3">
-              <span className="font-display text-4xl font-semibold leading-none tracking-[-0.05em] text-white">
-                Saya
-              </span>
-              <span className="text-[0.625rem] font-semibold uppercase leading-none tracking-[0.22em] text-forest-gold">
-                Forest Resort
-              </span>
+          <div className="space-y-6 lg:col-span-5">
+            <div className="flex items-center gap-4">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-forest-gold/40 shadow-soft">
+                <img
+                  src={property.logo}
+                  alt="Saya Forest Resort Logo"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-display text-3xl font-semibold leading-none tracking-[-0.04em] text-white">
+                  Saya
+                </span>
+                <span className="mt-1 text-[0.625rem] font-semibold uppercase leading-none tracking-[0.25em] text-forest-gold">
+                  Forest Resort · Alibaug
+                </span>
+              </div>
             </div>
-            <p className="label">{property.location}</p>
-            <p className="body-sm max-w-sm">{property.taglineLong}</p>
-            <a
-              href={waLink("Hi! I would like to reserve a stay at Saya Forest Resort Alibaug.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-gold btn-sm mt-2"
-            >
-              <span>Reserve on WhatsApp</span>
-              <ArrowUpRight size={14} className="arrow-up-right" />
-            </a>
+            <p className="label text-forest-gold-soft">{property.location}</p>
+            <p className="body-sm max-w-sm text-white/70">{property.taglineLong}</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={waLink("Hi! I would like to reserve a stay at Saya Forest Resort Alibaug.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold btn-sm"
+              >
+                <span>WhatsApp: {property.phone}</span>
+                <ArrowUpRight size={14} className="arrow-up-right" />
+              </a>
+              <a
+                href={`mailto:${property.email}`}
+                className="btn btn-outline-light btn-sm"
+              >
+                <span>{property.email}</span>
+              </a>
+            </div>
           </div>
 
           {/* Stays */}

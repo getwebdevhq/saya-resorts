@@ -7,20 +7,20 @@ import { guestOptions, property, rooms, waLink } from "@/lib/site";
 const contactOptions: { icon: LucideIcon; label: string; value: string; href: string; external?: boolean }[] = [
   {
     icon: MessageCircle,
-    label: "WhatsApp concierge",
-    value: "Instant availability & photos",
+    label: "WhatsApp Concierge · Instant Booking",
+    value: `${property.phone} (Click to chat)`,
     href: waLink("Hi Saya Forest Resort! I would like to inquire about room availability."),
     external: true,
   },
   {
     icon: Phone,
-    label: "Direct front desk",
+    label: "Direct Front Desk & Reservations",
     value: property.phone,
     href: `tel:${property.phone.replace(/\s+/g, "")}`,
   },
   {
     icon: Mail,
-    label: "Email inquiries",
+    label: "Official Email Inquiries",
     value: property.email,
     href: `mailto:${property.email}`,
   },
@@ -61,6 +61,23 @@ export default function Contact() {
           {/* Direct lines */}
           <div className="reveal space-y-9 lg:col-span-5">
             <div>
+              <div className="mb-6 flex items-center gap-3.5">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-forest-gold/40 shadow-soft">
+                  <img
+                    src={property.logo}
+                    alt="Saya Forest Resort Logo"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-display text-lg font-semibold tracking-[-0.03em] text-forest-dark">
+                    Saya Forest Resort
+                  </span>
+                  <span className="text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-forest-gold-ink">
+                    Alibaug Sanctuary Concierge
+                  </span>
+                </div>
+              </div>
               <p className="eyebrow">Direct reservations</p>
               <h2 className="h-section mt-5">
                 Begin your journey <em className="italic-serif">into the trees</em>
