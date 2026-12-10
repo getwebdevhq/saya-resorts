@@ -1,20 +1,31 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Sans carries UI and headlines (variable font: every weight from one file).
-const sans = Plus_Jakarta_Sans({
+// Self-hosted variable sans font (every weight from one file, no build-time network fetch).
+const sans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
   variable: "--font-jakarta",
-  subsets: ["latin"],
+  weight: "200 800",
+  style: "normal",
   display: "swap",
 });
 
-// Serif is reserved for the italic accent word inside headlines.
-const serif = Cormorant_Garamond({
+// Self-hosted italic serif reserved for accent words inside headlines.
+const serif = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-garamond-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/cormorant-garamond-latin-500-italic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+  ],
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  style: ["italic"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
