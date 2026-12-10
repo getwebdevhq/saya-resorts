@@ -7,14 +7,16 @@ import SectionHeader from "./SectionHeader";
 
 const tags = ["All", ...Array.from(new Set(galleryImages.map((img) => img.tag)))];
 
-// Six tiles fill a 4-column grid exactly (2x2, 2x1, 1x1, 1x1, 2x1, 2x1) with no
-// gaps. Only used for the unfiltered view; filtered results use a plain grid.
+// Eight tiles fill a 4-column grid cleanly (2x2 + four 1x1 + two 1x1 + one 2x1)
+// with zero gaps, keeping most tiles near-square/portrait for 3:4 real photos.
 const bentoSpans = [
   "sm:col-span-2 lg:row-span-2",
-  "sm:col-span-2",
   "",
   "",
-  "sm:col-span-2",
+  "",
+  "",
+  "",
+  "",
   "sm:col-span-2",
 ];
 
@@ -52,8 +54,8 @@ export default function Gallery() {
         />
 
         <div
-          className={`mt-12 grid auto-rows-[15rem] grid-cols-1 gap-4 sm:grid-cols-2 sm:auto-rows-[17rem] ${
-            showAll ? "lg:grid-cols-4 lg:auto-rows-[15rem]" : "lg:grid-cols-2 lg:auto-rows-[22rem]"
+          className={`mt-12 grid auto-rows-[19rem] grid-cols-1 gap-4 sm:grid-cols-2 sm:auto-rows-[20rem] ${
+            showAll ? "lg:grid-cols-4 lg:auto-rows-[19rem]" : "lg:grid-cols-3 lg:auto-rows-[24rem]"
           }`}
         >
           {filtered.map((img, i) => (

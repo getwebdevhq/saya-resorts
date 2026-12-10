@@ -3,27 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { photos, rooms, waLink } from "@/lib/site";
+import { rooms, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
 
 export default function ChaletShowcase() {
   const chalet = rooms.find((r) => r.slug === "forest-chalet")!;
   const [activeImg, setActiveImg] = useState(0);
 
-  const images = [
-    {
-      src: chalet.image,
-      caption: "A-frame timber architecture rising from the forest floor",
-    },
-    {
-      src: chalet.secondaryImage ?? photos.timberInterior,
-      caption: "Glowing at dusk, a sanctuary suspended in the jungle canopy",
-    },
-    {
-      src: photos.timberInterior,
-      caption: "Raw timber floors and panoramic glass framing the forest",
-    },
-  ];
+  const images = chalet.gallery.slice(0, 3);
   const current = images[activeImg];
 
   return (
@@ -59,7 +46,7 @@ export default function ChaletShowcase() {
         <div className="mt-14 grid grid-cols-1 items-center gap-12 md:mt-20 lg:grid-cols-12 lg:gap-16">
           {/* Gallery */}
           <div className="reveal space-y-4 lg:col-span-7">
-            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-frame border border-white/15 shadow-lift">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-frame border border-white/15 shadow-lift">
               <Image
                 key={current.src}
                 src={current.src}

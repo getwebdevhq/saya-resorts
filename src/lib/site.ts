@@ -40,13 +40,12 @@ export const nav = [
 // Drive time from Mandwa Jetty — keep every mention of it in sync with this.
 export const mandwaDriveTime = "35–40 mins";
 
-// Standalone photography used outside the room / gallery data. Everything on
-// the site is forest or tropical timber architecture so it reads as one place
-// (Alibaug), never alpine or generic hotel stock.
+// Standalone photography used outside the room / gallery data. Everything uses
+// real photography from Saya Forest Resort in Alibaug.
 export const photos = {
-  hero: "https://images.unsplash.com/photo-1748751614735-0a8d3141c281?q=80&w=2400&auto=format&fit=crop",
-  forestPath: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1600&auto=format&fit=crop",
-  timberInterior: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1800&auto=format&fit=crop",
+  hero: "/images/categories/sereno-villa/villa-panoramic-bedroom.jpg",
+  forestPath: "/images/categories/forest-suite/canopy-balcony.jpg",
+  timberInterior: "/images/categories/forest-suite/canopy-bedroom-deck.jpg",
 };
 
 // Shared by the hero quick-check and the contact form so both offer the same choices.
@@ -57,6 +56,11 @@ export const guestOptions = [
   { value: "4-5 Guests", label: "4–5 guests · Family" },
   { value: "6-10 Guests", label: "6–10 guests · Villa party" },
 ];
+
+export type RoomPhoto = {
+  src: string;
+  caption: string;
+};
 
 export type RoomCategory = {
   slug: string;
@@ -74,6 +78,7 @@ export type RoomCategory = {
   features: string[];
   image: string;
   secondaryImage?: string;
+  gallery: RoomPhoto[];
 };
 
 export const rooms: RoomCategory[] = [
@@ -106,15 +111,35 @@ export const rooms: RoomCategory[] = [
       "Acoustic insulation & whisper-quiet AC",
       "Custom brass and teak wood accents",
     ],
-    image:
-      "https://images.unsplash.com/photo-1652103714768-5648e7aac5a8?q=80&w=1800&auto=format&fit=crop",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1767324672978-f26a05319e63?q=80&w=1800&auto=format&fit=crop",
+    image: "/images/categories/forest-suite/canopy-bedroom-deck.jpg",
+    secondaryImage: "/images/categories/forest-suite/canopy-balcony.jpg",
+    gallery: [
+      {
+        src: "/images/categories/forest-suite/canopy-bedroom-deck.jpg",
+        caption: "Timber-ceiling suite opening directly onto the forest canopy",
+      },
+      {
+        src: "/images/categories/forest-suite/canopy-balcony.jpg",
+        caption: "Private balcony overlooking lush green trees and the Alibaug hills",
+      },
+      {
+        src: "/images/categories/forest-suite/twin-window-suite.jpg",
+        caption: "Dual-aspect glass windows wrapping the bedroom in greenery",
+      },
+      {
+        src: "/images/categories/forest-suite/garden-glass-bedroom.jpg",
+        caption: "Sunlit corner glass bedroom opening onto the forest grounds",
+      },
+      {
+        src: "/images/categories/forest-suite/soaking-bath.jpg",
+        caption: "En-suite soaking bathtub beneath warm timber ceilings",
+      },
+    ],
   },
   {
     slug: "villa-4bhk",
     name: "Villa 4BHK",
-    categoryTag: "Grand Private Estate",
+    categoryTag: "Sereno Villa • Grand 4BHK Estate",
     tagline: "Sprawling 4-bedroom private estate with secluded forest lawn & private lounge",
     description:
       "A lavish private sanctuary created for multi-generational families and close celebrations. Spanning over 3,200 sq.ft, this standalone villa features four expansive ensuite bedrooms, a grand double-height living parlor, dining pavilion, private forest garden lawn, and an exclusive poolside lounge.",
@@ -139,10 +164,54 @@ export const rooms: RoomCategory[] = [
       "State-of-the-art audio visual lounge",
       "Priority check-in & speedboat transfers",
     ],
-    image:
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1800&auto=format&fit=crop",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop",
+    image: "/images/categories/sereno-villa/villa-exterior.jpg",
+    secondaryImage: "/images/categories/sereno-villa/villa-panoramic-bedroom.jpg",
+    gallery: [
+      {
+        src: "/images/categories/sereno-villa/villa-exterior.jpg",
+        caption: "Sereno Villa — two-storey private estate surrounded by mango trees",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-panoramic-bedroom.jpg",
+        caption: "Panoramic corner-glass master suite overlooking the hills",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-pool.jpg",
+        caption: "Swimming pool bordered by lush mango canopy at dusk",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-living-parlor.jpg",
+        caption: "Spacious ground-floor living parlor for family gatherings",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-dining.jpg",
+        caption: "Private dining pavilion and pantry lounge",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-vaulted-suite.jpg",
+        caption: "Vaulted bedroom opening onto a canopy-facing balcony",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-canopy-balcony.jpg",
+        caption: "Upper verandah with lantern light and forest views",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-upper-lounge.jpg",
+        caption: "Upstairs reading and conversation lounge",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-bedroom-garden.jpg",
+        caption: "Garden-facing guest bedroom with crisp white linens",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-soaking-bath.jpg",
+        caption: "Sunken soaking tub and dual rain showers",
+      },
+      {
+        src: "/images/categories/sereno-villa/villa-bath.jpg",
+        caption: "En-suite bath and vanity",
+      },
+    ],
   },
   {
     slug: "two-bed-suite",
@@ -172,15 +241,31 @@ export const rooms: RoomCategory[] = [
       "Lush foliage directly outside windows",
       "Premium organic bath amenities",
     ],
-    image:
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1800&auto=format&fit=crop",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=1800&auto=format&fit=crop",
+    image: "/images/categories/forest-suite/twin-window-suite.jpg",
+    secondaryImage: "/images/categories/forest-suite/garden-glass-bedroom.jpg",
+    gallery: [
+      {
+        src: "/images/categories/forest-suite/twin-window-suite.jpg",
+        caption: "Expansive glass-walled master bedroom framed by lush foliage",
+      },
+      {
+        src: "/images/categories/forest-suite/garden-glass-bedroom.jpg",
+        caption: "Second sunlit corner bedroom opening onto the garden",
+      },
+      {
+        src: "/images/categories/forest-suite/canopy-balcony.jpg",
+        caption: "Shared forest-facing balcony for morning coffee",
+      },
+      {
+        src: "/images/categories/forest-suite/soaking-bath.jpg",
+        caption: "En-suite bath with soaking tub and rain shower",
+      },
+    ],
   },
   {
     slug: "one-bed-suite",
     name: "One Bed Suite",
-    categoryTag: "1 BHK Forest Suite",
+    categoryTag: "Privè Suite • 1 BHK Forest Suite",
     tagline: "Spacious private suite featuring a distinct living parlor and canopy balcony",
     description:
       "An intimate yet grand retreat for couples or solo rejuvenators. Featuring a dedicated living room with cozy reading nooks, an opulent master bedroom, and a deep private sit-out balcony that gazes directly into the verdant tree canopy.",
@@ -205,15 +290,31 @@ export const rooms: RoomCategory[] = [
       "Floor-to-ceiling glass picture framing",
       "Quiet zone away from common pathways",
     ],
-    image:
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1800&auto=format&fit=crop",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1800&auto=format&fit=crop",
+    image: "/images/categories/prive-suite/prive-bedroom.jpg",
+    secondaryImage: "/images/categories/prive-suite/prive-living-lounge.jpg",
+    gallery: [
+      {
+        src: "/images/categories/prive-suite/prive-bedroom.jpg",
+        caption: "Privè Suite master bedroom with botanical accent wall",
+      },
+      {
+        src: "/images/categories/prive-suite/prive-living-lounge.jpg",
+        caption: "Dedicated private living parlor with velvet seating",
+      },
+      {
+        src: "/images/categories/prive-suite/prive-master-bed.jpg",
+        caption: "Warm ambient lighting and signature Saya linens",
+      },
+      {
+        src: "/images/categories/prive-suite/prive-bath.jpg",
+        caption: "Timber-ceiling en-suite rain shower",
+      },
+    ],
   },
   {
     slug: "deluxe-room",
     name: "Deluxe Room",
-    categoryTag: "Forest View Deluxe",
+    categoryTag: "Grove Cottages • Forest View Deluxe",
     tagline: "Serene nature-immersed room with private garden patio and organic textures",
     description:
       "Intelligently appointed and immersed in natural quietude. The Deluxe Room features polished stone floors, warm timber millwork, and expansive windows that look straight out into the resort's lush forest grove.",
@@ -238,10 +339,26 @@ export const rooms: RoomCategory[] = [
       "Pure cotton luxury linens",
       "Close to swimming pool & dining bistro",
     ],
-    image:
-      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1800&auto=format&fit=crop",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1800&auto=format&fit=crop",
+    image: "/images/categories/groove-cottages/cottage-king-bed.jpg",
+    secondaryImage: "/images/categories/groove-cottages/cottage-suite-view.jpg",
+    gallery: [
+      {
+        src: "/images/categories/groove-cottages/cottage-king-bed.jpg",
+        caption: "Grove Cottage king bed with monogrammed Saya linens",
+      },
+      {
+        src: "/images/categories/groove-cottages/cottage-suite-view.jpg",
+        caption: "Textured olive accent wall and warm wood millwork",
+      },
+      {
+        src: "/images/categories/groove-cottages/cottage-bedroom.jpg",
+        caption: "Spacious cottage interior with soft cove ceiling lighting",
+      },
+      {
+        src: "/images/categories/groove-cottages/cottage-bath.jpg",
+        caption: "Modern en-suite rain shower",
+      },
+    ],
   },
 ];
 
@@ -251,8 +368,7 @@ export const experienceHighlights = [
     category: "Relaxation",
     description:
       "A serene turquoise pool bordered by towering teak and mango trees, sun loungers, and dappled emerald shade.",
-    image:
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1400&auto=format&fit=crop",
+    image: "/images/categories/sereno-villa/villa-pool.jpg",
   },
   {
     title: "The Forest Bistro",
@@ -323,37 +439,47 @@ export const amenitiesList = [
   },
 ];
 
-// Six images, in the order the bento grid expects (see Gallery.tsx).
+// Eight real property photos arranged to fill the 4-column bento grid cleanly (see Gallery.tsx).
 export const galleryImages = [
   {
-    src: "https://images.unsplash.com/photo-1652103714768-5648e7aac5a8?q=80&w=1600&auto=format&fit=crop",
-    caption: "The A-frame Forest Chalet rising from the undergrowth",
-    tag: "Chalet",
+    src: "/images/categories/forest-suite/canopy-bedroom-deck.jpg",
+    caption: "Forest Suite opening onto a sunlit mango-tree canopy balcony",
+    tag: "Forest Suite",
   },
   {
-    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1400&auto=format&fit=crop",
-    caption: "Forest canopy swimming pool surrounded by nature",
+    src: "/images/categories/sereno-villa/villa-pool.jpg",
+    caption: "Swimming pool cradled beneath ancient trees at dusk",
     tag: "Pool",
   },
   {
-    src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1400&auto=format&fit=crop",
-    caption: "Timber floors and forest light in the Two Bed Suite",
-    tag: "Interior",
+    src: "/images/categories/prive-suite/prive-living-lounge.jpg",
+    caption: "Privè Suite private living parlor with velvet lounge seating",
+    tag: "Privè Suite",
   },
   {
-    src: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1400&auto=format&fit=crop",
-    caption: "The private 4BHK Forest Villa with sundeck",
-    tag: "Villa",
+    src: "/images/categories/groove-cottages/cottage-king-bed.jpg",
+    caption: "Grove Cottages signature king bed and botanical drapes",
+    tag: "Grove Cottages",
   },
   {
-    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400&auto=format&fit=crop",
-    caption: "Alfresco dining under the ancient trees",
-    tag: "Dining",
+    src: "/images/categories/sereno-villa/villa-panoramic-bedroom.jpg",
+    caption: "Sereno Villa panoramic glass suite framing the Alibaug hills",
+    tag: "Sereno Villa",
   },
   {
-    src: "https://images.unsplash.com/photo-1595600984886-c47f639dac1c?q=80&w=1600&auto=format&fit=crop",
-    caption: "Stilted timber cabins glowing at dusk",
-    tag: "Chalet",
+    src: "/images/categories/sereno-villa/villa-exterior.jpg",
+    caption: "The two-storey Sereno Villa surrounded by lush coastal foliage",
+    tag: "Sereno Villa",
+  },
+  {
+    src: "/images/categories/forest-suite/canopy-balcony.jpg",
+    caption: "Morning views across the verdant canopy from the Forest Suite deck",
+    tag: "Forest Suite",
+  },
+  {
+    src: "/images/categories/sereno-villa/villa-living-parlor.jpg",
+    caption: "Sereno Villa ground-floor living parlor for family gatherings",
+    tag: "Sereno Villa",
   },
 ];
 

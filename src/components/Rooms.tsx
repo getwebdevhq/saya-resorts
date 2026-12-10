@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, ChevronDown, Maximize2, Trees, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Trees,
+  Users,
+} from "lucide-react";
 import { rooms, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
 
@@ -16,8 +25,17 @@ const filters = [
 export default function Rooms() {
   const [filter, setFilter] = useState("all");
   const [expandedRoom, setExpandedRoom] = useState<string | null>(null);
+  const [photoIndexes, setPhotoIndexes] = useState<Record<string, number>>({});
 
   const displayedRooms = filter === "all" ? rooms : rooms.filter((r) => r.slug === filter);
+
+  function stepPhoto(slug: string, total: number, delta: number) {
+    setPhotoIndexes((prev) => {
+      const current = prev[slug] ?? 0;
+      const next = (current + delta + total) % total;
+      return { ...prev, [slug]: next };
+    });
+  }
 
   return (
     <section id="rooms" className="section bg-forest-bg">
@@ -56,6 +74,11 @@ export default function Rooms() {
             const hiddenCount = room.amenities.length - PREVIEW_COUNT;
             // Alternate the photo side on desktop so the stack has rhythm
             const flip = number % 2 === 0;
+            const gallery = room.gallery?.length
+              ? room.gallery
+              : [{ src: room.image, caption: `${room.name} at Saya Forest Resort` }];
+            const activeIndex = (photoIndexes[room.slug] ?? 0) % gallery.length;
+            const activePhoto = gallery[activeIndex];
 
             return (
               <article
@@ -70,31 +93,84 @@ export default function Rooms() {
                 <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
                   {/* Photo */}
                   <div
-                    className={`relative min-h-[20rem] overflow-hidden sm:min-h-[26rem] lg:col-span-6 lg:min-h-[32rem] ${
+                    className={`relative min-h-[22rem] overflow-hidden sm:min-h-[28rem] lg:col-span-6 lg:min-h-[34rem] ${
                       flip ? "lg:order-last" : ""
                     }`}
                   >
                     <Image
-                      src={room.image}
-                      alt={`${room.name} at Saya Forest Resort`}
+                      key={activePhoto.src}
+                      src={activePhoto.src}
+                      alt={activePhoto.caption}
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent lg:hidden" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/75 via-transparent to-transparent" />
 
-                    <span
-                      className={`tag absolute left-5 top-5 shadow-soft ${
-                        isCrown ? "bg-forest-gold text-forest-dark" : "bg-white/90 text-forest-dark backdrop-blur-md"
-                      }`}
-                    >
-                      {room.categoryTag}
-                    </span>
+                    <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-2">
+                      <span
+                        className={`tag shadow-soft ${
+                          isCrown
+                            ? "bg-forest-gold text-forest-dark"
+                            : "bg-white/90 text-forest-dark backdrop-blur-md"
+                        }`}
+                      >
+                        {room.categoryTag}
+                      </span>
+                      {gallery.length > 1 && (
+                        <span className="tag glass-dark text-xs font-semibold tabular-nums text-white/95">
+                          {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                          {String(gallery.length).padStart(2, "0")}
+                        </span>
+                      )}
+                    </div>
 
-                    <span className="absolute bottom-5 left-5 flex items-center gap-1.5 text-xs text-white/90 lg:hidden">
-                      <Trees size={14} aria-hidden="true" />
-                      {room.view}
-                    </span>
+                    {gallery.length > 1 && (
+                      <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 items-center justify-between pointer-events-none">
+                        <button
+                          type="button"
+                          onClick={() => stepPhoto(room.slug, gallery.length, -1)}
+                          aria-label={`Previous photo of ${room.name}`}
+                          className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-forest-dark/55 text-white backdrop-blur-md transition-colors hover:bg-forest-dark/85"
+                        >
+                          <ChevronLeft size={16} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => stepPhoto(room.slug, gallery.length, 1)}
+                          aria-label={`Next photo of ${room.name}`}
+                          className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-forest-dark/55 text-white backdrop-blur-md transition-colors hover:bg-forest-dark/85"
+                        >
+                          <ChevronRight size={16} aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
+                      <p className="text-xs leading-snug text-white/90 drop-shadow-sm">
+                        {activePhoto.caption}
+                      </p>
+                      {gallery.length > 1 && (
+                        <div className="flex shrink-0 items-center gap-1.5" role="group" aria-label={`${room.name} photos`}>
+                          {gallery.map((g, idx) => (
+                            <button
+                              key={g.src}
+                              type="button"
+                              onClick={() =>
+                                setPhotoIndexes((prev) => ({ ...prev, [room.slug]: idx }))
+                              }
+                              aria-label={`Show photo ${idx + 1} of ${room.name}`}
+                              aria-pressed={activeIndex === idx}
+                              className={`h-2 cursor-pointer rounded-full transition-all ${
+                                activeIndex === idx
+                                  ? "w-5 bg-forest-gold"
+                                  : "w-2 bg-white/50 hover:bg-white/85"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   {/* Details */}

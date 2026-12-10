@@ -27,7 +27,7 @@ export default function Story() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-frame shadow-lift">
               <Image
                 src={photos.forestPath}
-                alt="Sunlight filtering through misty forest trees along a path at Saya Forest Resort"
+                alt="Private timber balcony overlooking the forest canopy and hills at Saya Forest Resort"
                 fill
                 sizes="(min-width: 1024px) 58vw, 100vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"

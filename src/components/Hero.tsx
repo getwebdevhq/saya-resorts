@@ -90,12 +90,12 @@ Please share current tariff and photos.`;
         <div className="relative z-10 -mt-[clamp(2rem,8.5vw,8rem)] h-[26rem] sm:h-[32rem] lg:h-[40rem]">
           <Image
             src={photos.hero}
-            alt="A timber and glass villa nestled among lush forest greenery"
+            alt="Panoramic corner-glass forest suite overlooking lush greenery and Alibaug hills"
             fill
             loading="eager"
             fetchPriority="high"
             sizes="100vw"
-            className="mist-top object-cover object-[50%_60%]"
+            className="mist-top object-cover object-[50%_45%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/70 via-forest-dark/10 to-transparent" />
 
