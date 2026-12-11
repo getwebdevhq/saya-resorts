@@ -1,7 +1,5 @@
 import Image from "next/image";
 import {
-  ArrowUpRight,
-  Bell,
   Flame,
   Ship,
   ShieldCheck,
@@ -9,10 +7,9 @@ import {
   Utensils,
   Waves,
   Wifi,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
-import { amenitiesList, experienceHighlights, waLink } from "@/lib/site";
+import { amenitiesList, experienceHighlights } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -21,8 +18,6 @@ const iconMap: Record<string, LucideIcon> = {
   wifi: Wifi,
   flame: Flame,
   ship: Ship,
-  bell: Bell,
-  zap: Zap,
   "shield-check": ShieldCheck,
 };
 
@@ -94,7 +89,7 @@ export default function Amenities() {
             <p className="label">Thoughtful comforts</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3">
             {amenitiesList.map((item) => {
               const Icon = iconMap[item.icon] ?? Trees;
               return (
@@ -110,35 +105,6 @@ export default function Amenities() {
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Dining band */}
-        <div className="on-dark reveal relative mt-20 overflow-hidden rounded-frame bg-forest-green p-8 md:mt-28 md:p-14">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-forest-gold/15 blur-3xl" />
-          <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <p className="eyebrow">Gastronomic sanctuary</p>
-              <h3 className="h-title mt-4">
-                Dining beneath ancient trees at{" "}
-                <em className="italic-serif">The Forest Bistro</em>
-              </h3>
-              <p className="lead mt-4 text-[0.9375rem]">
-                Seasonal Konkani catches, wood-fired coastal spices and freshly picked organic farm
-                produce. Private romantic dinner setups in the forest are available on reservation.
-              </p>
-            </div>
-            <a
-              href={waLink(
-                "Hi! I would like to inquire about dining and private meal arrangements at The Forest Bistro, Saya Forest Resort Alibaug.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-gold shrink-0"
-            >
-              <span>Inquire about dining</span>
-              <ArrowUpRight size={14} className="arrow-up-right" />
-            </a>
           </div>
         </div>
       </div>

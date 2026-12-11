@@ -16,9 +16,10 @@ export const property = {
   email: "Connect@sayaforestresort.com",
   logo: "/images/saya-logo.png",
   wordmark: "/images/saya-wordmark.png",
+  coordinates: "18°42'17.03\"N 72°56'34.58\"E",
   mapsEmbedSrc:
-    "https://www.google.com/maps?q=Alibaug,Maharashtra&output=embed",
-  mapsLink: "https://maps.google.com/?q=Alibaug,Maharashtra",
+    "https://www.google.com/maps?q=18.704731,72.942939&z=15&output=embed",
+  mapsLink: "https://www.google.com/maps/search/?api=1&query=18.704731,72.942939",
   instagram: "https://instagram.com/sayaforestresort",
 };
 
@@ -89,7 +90,7 @@ export const rooms: RoomCategory[] = [
     isCrownJewel: true,
     tagline: "Suspended amidst the forest canopy with panoramic glass & private sundeck",
     description:
-      "Our most exclusive architectural masterpiece. Elevated among ancient trees, each standalone Forest Suite features towering vaulted ceilings, raw Scandinavian timber craftsmanship, expansive floor-to-ceiling glass walls, a private cantilevered forest deck, an open-air soaking bath, and dedicated butler concierge service.",
+      "Our most exclusive architectural masterpiece. Elevated among ancient trees, each standalone Forest Suite features towering vaulted ceilings, raw Scandinavian timber craftsmanship, expansive floor-to-ceiling glass walls, a private cantilevered forest deck, and an open-air soaking bath.",
     size: "880 sq.ft",
     sleeps: "2 Adults (+ 1 Child)",
     bedType: "California King Handcrafted Bed",
@@ -99,7 +100,7 @@ export const rooms: RoomCategory[] = [
       "Private cantilevered timber deck",
       "Open-air forest soaking tub",
       "Raindance outdoor shower",
-      "Dedicated 24/7 suite butler",
+      "Complimentary daily forest breakfast",
       "Curated artisanal forest mini-bar",
       "In-suite champagne breakfast",
       "Starlink high-speed Wi-Fi",
@@ -174,8 +175,8 @@ export const rooms: RoomCategory[] = [
         caption: "Panoramic corner-glass master suite overlooking the hills",
       },
       {
-        src: "/images/categories/sereno-villa/villa-pool.jpg",
-        caption: "Swimming pool bordered by lush mango canopy at dusk",
+        src: "/images/resort/pool-deck.jpg",
+        caption: "Poolside sun deck framed by lush mango trees",
       },
       {
         src: "/images/categories/sereno-villa/villa-living-parlor.jpg",
@@ -207,54 +208,6 @@ export const rooms: RoomCategory[] = [
       },
       {
         src: "/images/categories/sereno-villa/villa-bath.jpg",
-        caption: "",
-      },
-    ],
-  },
-  {
-    slug: "two-bed-suite",
-    name: "Two Bed Suite",
-    categoryTag: "2 BHK Family Haven",
-    tagline: "Two interconnected luxury master bedrooms connected by an airy forest parlor",
-    description:
-      "Generously designed for families or friends traveling together. The Two Bed Suite provides the perfect balance of togetherness and private retreat, featuring two private master suites, an expansive central lounge, and wide sliding glass doors framing sweeping forest panoramas.",
-    size: "1,150 sq.ft",
-    sleeps: "4 to 5 Guests",
-    bedType: "2 King Plush Beds",
-    view: "Dual-Aspect Lush Forest Panorama",
-    amenities: [
-      "2 Separate master bedrooms",
-      "Shared central forest parlor",
-      "Oversized double viewing balconies",
-      "2 Luxury ensuite bathrooms",
-      "Artisanal tea & coffee bar",
-      "Complimentary gourmet breakfast",
-      "High-speed optical Wi-Fi",
-      "In-suite dining service",
-    ],
-    features: [
-      "Double wardrobe & dressing zones",
-      "Interconnected layout with private doors",
-      "Lush foliage directly outside windows",
-      "Premium organic bath amenities",
-    ],
-    image: "/images/categories/forest-suite/twin-window-suite.jpg",
-    secondaryImage: "/images/categories/forest-suite/garden-glass-bedroom.jpg",
-    gallery: [
-      {
-        src: "/images/categories/forest-suite/twin-window-suite.jpg",
-        caption: "Expansive glass-walled master bedroom framed by lush foliage",
-      },
-      {
-        src: "/images/categories/forest-suite/garden-glass-bedroom.jpg",
-        caption: "Second sunlit corner bedroom opening onto the garden",
-      },
-      {
-        src: "/images/categories/forest-suite/canopy-balcony.jpg",
-        caption: "Shared forest-facing balcony for morning coffee",
-      },
-      {
-        src: "/images/categories/forest-suite/soaking-bath.jpg",
         caption: "",
       },
     ],
@@ -371,32 +324,29 @@ export const experienceHighlights: ExperienceHighlight[] = [
     category: "Relaxation",
     description:
       "A serene turquoise pool bordered by towering teak and mango trees, sun loungers, and dappled emerald shade.",
-    image: "/images/categories/sereno-villa/villa-pool.jpg",
+    image: "/images/resort/pool-deck.jpg",
     video: "/videos/forest-canopy-pool.mp4",
   },
   {
     title: "The Forest Bistro",
     category: "Gastronomy",
     description:
-      "Open-air dining celebrating authentic Konkani seafood, wood-fired coastal grills, and fresh organic garden greens.",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400&auto=format&fit=crop",
+      "Warm timber-roofed dining celebrating authentic Konkani seafood, wood-fired coastal grills, and fresh organic garden greens.",
+    image: "/images/resort/forest-bistro.jpg",
   },
   {
-    title: "Starlit Bonfires & Acoustics",
-    category: "Evenings",
+    title: "Forest Nook",
+    category: "Games & Leisure",
     description:
-      "Nightly gatherings around stone fire pits under unpolluted starry skies, serenaded by gentle forest breezes.",
-    image:
-      "https://images.unsplash.com/photo-1525811902-f2342640856e?q=80&w=1400&auto=format&fit=crop",
+      "A breezy hillside games terrace with billiards, foosball, chess, and carrom overlooking the surrounding hills.",
+    image: "/images/resort/forest-nook.jpg",
   },
   {
-    title: "Nature Trails & Birding",
+    title: "Scenic Canopy Vistas",
     category: "Discovery",
     description:
-      "Guided morning walks through the revitalized forest grounds, spotting native hornbills, kingfishers, and butterflies.",
-    image:
-      "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1400&auto=format&fit=crop",
+      "Golden sunrises, twilight skies, and unhurried morning moments framed by the Alibaug forest hills.",
+    image: "/images/resort/golden-horizon.jpg",
   },
 ];
 
@@ -427,23 +377,13 @@ export const amenitiesList = [
     icon: "ship",
   },
   {
-    name: "In-Suite Butler Service",
-    desc: "Exclusive for Forest Suite & Villa",
-    icon: "bell",
-  },
-  {
-    name: "EV Charging Station",
-    desc: "Fast EV chargers for your journey",
-    icon: "zap",
-  },
-  {
     name: "100% Power Backup",
     desc: "Uninterrupted AC & quiet comfort",
     icon: "shield-check",
   },
 ];
 
-// Eight real property photos arranged to fill the 4-column bento grid cleanly (see Gallery.tsx).
+// Ten real property photos arranged to fill the 4-column bento grid cleanly (see Gallery.tsx).
 export const galleryImages = [
   {
     src: "/images/categories/forest-suite/canopy-bedroom-deck.jpg",
@@ -451,9 +391,29 @@ export const galleryImages = [
     tag: "Forest Suite",
   },
   {
-    src: "/images/categories/sereno-villa/villa-pool.jpg",
-    caption: "Swimming pool cradled beneath ancient trees at dusk",
+    src: "/images/resort/pool-deck.jpg",
+    caption: "Forest canopy swimming pool and shaded lounge deck",
     tag: "Pool",
+  },
+  {
+    src: "/images/resort/forest-bistro.jpg",
+    caption: "Warm evening dining inside The Forest Bistro",
+    tag: "Forest Bistro",
+  },
+  {
+    src: "/images/resort/forest-nook.jpg",
+    caption: "Forest Nook hillside terrace with billiards, foosball, chess & carrom",
+    tag: "Forest Nook",
+  },
+  {
+    src: "/images/resort/sunset-balcony.jpg",
+    caption: "Twilight over the forest canopy from our lantern-lit verandah",
+    tag: "Scenic Views",
+  },
+  {
+    src: "/images/categories/sereno-villa/villa-exterior.jpg",
+    caption: "The two-storey Sereno Villa surrounded by lush coastal foliage",
+    tag: "Sereno Villa",
   },
   {
     src: "/images/categories/prive-suite/prive-living-lounge.jpg",
@@ -466,23 +426,13 @@ export const galleryImages = [
     tag: "Grove Cottages",
   },
   {
+    src: "/images/resort/golden-horizon.jpg",
+    caption: "Golden sunrise and mist drifting across the Alibaug hills",
+    tag: "Scenic Views",
+  },
+  {
     src: "/images/categories/sereno-villa/villa-panoramic-bedroom.jpg",
     caption: "Sereno Villa panoramic glass suite framing the Alibaug hills",
-    tag: "Sereno Villa",
-  },
-  {
-    src: "/images/categories/sereno-villa/villa-exterior.jpg",
-    caption: "The two-storey Sereno Villa surrounded by lush coastal foliage",
-    tag: "Sereno Villa",
-  },
-  {
-    src: "/images/categories/forest-suite/canopy-balcony.jpg",
-    caption: "Morning views across the verdant canopy from the Forest Suite deck",
-    tag: "Forest Suite",
-  },
-  {
-    src: "/images/categories/sereno-villa/villa-living-parlor.jpg",
-    caption: "Sereno Villa ground-floor living parlor for family gatherings",
     tag: "Sereno Villa",
   },
 ];

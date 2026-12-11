@@ -93,7 +93,7 @@ Please share availability and photos.`;
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>
               <a href="#rooms" className="btn btn-glass btn-sm">
-                View all 5 stays
+                View all {rooms.length} stays
               </a>
             </div>
             <p className="text-xs font-medium text-white/90 md:text-right md:text-sm">

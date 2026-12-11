@@ -22,10 +22,15 @@ export default function Location() {
           {/* Map */}
           <div className="reveal card overflow-hidden lg:col-span-7">
             <div className="rule flex flex-col gap-2 border-b bg-forest-bg p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-              <p className="flex items-center gap-2 text-sm font-medium text-forest-dark">
-                <MapPin size={16} className="shrink-0 text-forest-moss" aria-hidden="true" />
-                <span>{property.address}</span>
-              </p>
+              <div>
+                <p className="flex items-center gap-2 text-sm font-medium text-forest-dark">
+                  <MapPin size={16} className="shrink-0 text-forest-moss" aria-hidden="true" />
+                  <span>{property.address}</span>
+                </p>
+                <p className="mt-1 pl-6 text-xs font-medium tabular-nums text-forest-muted">
+                  GPS: {property.coordinates}
+                </p>
+              </div>
               <a
                 href={property.mapsLink}
                 target="_blank"

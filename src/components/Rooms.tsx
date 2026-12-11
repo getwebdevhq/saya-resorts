@@ -41,7 +41,7 @@ export default function Rooms() {
           eyebrow="Accommodations & sanctuaries"
           title={
             <>
-              Five distinct stays, <em className="italic-serif">one unbroken forest view</em>
+              Four distinct stays, <em className="italic-serif">one unbroken forest view</em>
             </>
           }
         >

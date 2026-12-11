@@ -7,16 +7,18 @@ import SectionHeader from "./SectionHeader";
 
 const tags = ["All", ...Array.from(new Set(galleryImages.map((img) => img.tag)))];
 
-// Eight tiles fill a 4-column grid cleanly (2x2 + four 1x1 + two 1x1 + one 2x1)
-// with zero gaps, keeping most tiles near-square/portrait for 3:4 real photos.
+// Ten tiles fill a 4-column grid cleanly (2x2 + four 1x1, then 2x1 + two 1x1,
+// then two 2x1) with zero gaps across both sm (2-col) and lg (4-col) grids.
 const bentoSpans = [
   "sm:col-span-2 lg:row-span-2",
   "",
   "",
   "",
   "",
+  "sm:col-span-2",
   "",
   "",
+  "sm:col-span-2",
   "sm:col-span-2",
 ];
 

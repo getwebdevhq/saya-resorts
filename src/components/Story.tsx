@@ -8,7 +8,7 @@ const highlights = [
     body: "Gone are enclosed box walls. Expansive picture windows and deep timber balconies in every room ensure morning sun dapples through swaying leaves directly into your living space.",
   },
   {
-    title: "Five curated living categories",
+    title: "Four curated living categories",
     body: "From couples seeking restorative silence in our Grove Cottages, to multi-family celebrations in the Sereno Villa, and the ultimate forest immersion in the standalone Forest Suite.",
   },
   {
