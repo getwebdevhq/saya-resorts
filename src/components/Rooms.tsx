@@ -8,9 +8,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Maximize2,
-  Trees,
-  Users,
 } from "lucide-react";
 import { rooms, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
@@ -189,30 +186,6 @@ export default function Rooms() {
                         {room.tagline}
                       </p>
                       <p className="body-sm mt-3">{room.description}</p>
-
-                      <dl className="mt-7 grid grid-cols-2 gap-x-4 gap-y-5 rounded-card border border-forest-border bg-forest-card/60 p-5 sm:grid-cols-3">
-                        <div>
-                          <dt className="label flex items-center gap-1.5">
-                            <Maximize2 size={12} className="text-forest-moss" aria-hidden="true" />
-                            Area
-                          </dt>
-                          <dd className="mt-1.5 text-sm font-medium text-forest-dark">{room.size}</dd>
-                        </div>
-                        <div>
-                          <dt className="label flex items-center gap-1.5">
-                            <Users size={12} className="text-forest-moss" aria-hidden="true" />
-                            Occupancy
-                          </dt>
-                          <dd className="mt-1.5 text-sm font-medium text-forest-dark">{room.sleeps}</dd>
-                        </div>
-                        <div className="col-span-2 sm:col-span-1">
-                          <dt className="label flex items-center gap-1.5">
-                            <Trees size={12} className="text-forest-moss" aria-hidden="true" />
-                            View
-                          </dt>
-                          <dd className="mt-1.5 text-sm font-medium text-forest-dark">{room.view}</dd>
-                        </div>
-                      </dl>
 
                       <ul className="mt-6 grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
                         {(isExpanded ? room.amenities : room.amenities.slice(0, PREVIEW_COUNT)).map(

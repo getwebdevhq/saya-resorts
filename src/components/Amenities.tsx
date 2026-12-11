@@ -50,14 +50,28 @@ export default function Amenities() {
               className="card reveal group flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lift"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
-                <Image
-                  src={exp.image}
-                  alt={exp.title}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent" />
+                {exp.video ? (
+                  <video
+                    src={exp.video}
+                    poster={exp.image}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={exp.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <Image
+                    src={exp.image}
+                    alt={exp.title}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent" />
                 <span className="tag glass-dark absolute left-4 top-4 text-forest-gold-soft">
                   {exp.category}
                 </span>

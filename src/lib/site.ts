@@ -15,6 +15,7 @@ export const property = {
   whatsappNumber: "919819978008",
   email: "Connect@sayaforestresort.com",
   logo: "/images/saya-logo.png",
+  wordmark: "/images/saya-wordmark.png",
   mapsEmbedSrc:
     "https://www.google.com/maps?q=Alibaug,Maharashtra&output=embed",
   mapsLink: "https://maps.google.com/?q=Alibaug,Maharashtra",
@@ -356,13 +357,22 @@ export const rooms: RoomCategory[] = [
   },
 ];
 
-export const experienceHighlights = [
+export type ExperienceHighlight = {
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  video?: string;
+};
+
+export const experienceHighlights: ExperienceHighlight[] = [
   {
     title: "Forest Canopy Pool",
     category: "Relaxation",
     description:
       "A serene turquoise pool bordered by towering teak and mango trees, sun loungers, and dappled emerald shade.",
     image: "/images/categories/sereno-villa/villa-pool.jpg",
+    video: "/videos/forest-canopy-pool.mp4",
   },
   {
     title: "The Forest Bistro",

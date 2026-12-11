@@ -61,16 +61,20 @@ Please share availability and photos.`;
             </a>
           </div>
 
-          <h1 className="mt-4 md:mt-6">
-            <span className="wordmark" aria-hidden="true">
-              Saya
-            </span>
-            <span className="sr-only">Saya Forest Resort, Alibaug</span>
+          <h1 className="relative z-20 mt-4 flex justify-center md:mt-6">
+            <Image
+              src={property.wordmark}
+              alt="Saya Forest Resort, Alibaug"
+              width={1024}
+              height={308}
+              priority
+              className="h-auto w-full max-w-[min(100%,56rem)] select-none object-contain drop-shadow-[0_10px_28px_rgba(14,29,21,0.12)]"
+            />
           </h1>
         </div>
 
         {/* Photo — its top edge fades so the wordmark seems to rise from the mist */}
-        <div className="relative z-10 -mt-[clamp(2rem,8.5vw,8rem)] h-[26rem] sm:h-[32rem] lg:h-[40rem]">
+        <div className="relative z-10 -mt-[clamp(1.25rem,4.5vw,4.5rem)] h-[26rem] sm:h-[32rem] lg:h-[40rem]">
           <Image
             src={photos.hero}
             alt="Panoramic corner-glass forest suite overlooking lush greenery and Alibaug hills"

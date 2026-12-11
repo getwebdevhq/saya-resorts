@@ -85,21 +85,6 @@ export default function ForestSuiteShowcase() {
               <p className="lead mt-4 text-[0.9375rem]">{suite.description}</p>
             </div>
 
-            <dl className="grid grid-cols-3 divide-x divide-white/10 rounded-card border border-white/15 bg-white/5 py-4">
-              <div className="px-4">
-                <dt className="label">Space</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-white">{suite.size}</dd>
-              </div>
-              <div className="px-4">
-                <dt className="label">Occupancy</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-white">{suite.sleeps}</dd>
-              </div>
-              <div className="px-4">
-                <dt className="label">View</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-forest-gold">Canopy vistas</dd>
-              </div>
-            </dl>
-
             <div>
               <p className="label">Signature suite inclusions</p>
               <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
