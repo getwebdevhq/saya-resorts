@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { mandwaDriveTime, photos, waLink } from "@/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const highlights = [
   {
@@ -9,7 +10,7 @@ const highlights = [
   },
   {
     title: "Four curated living categories",
-    body: "From couples seeking restorative silence in our Grove Cottages, to multi-family celebrations in the Sereno Villa, and the ultimate forest immersion in the standalone Forest Suite.",
+    body: "From couples seeking restorative silence in our Grove Cottages, to family celebrations in the 3BHK Sereno Villa, and the ultimate forest immersion in the standalone Forest Suite.",
   },
   {
     title: `${mandwaDriveTime} from Mandwa Jetty`,
@@ -83,6 +84,7 @@ export default function Story() {
               rel="noopener noreferrer"
               className="btn btn-outline mt-10"
             >
+              <WhatsAppIcon size={16} className="text-[#25D366]" />
               <span>Plan your getaway</span>
               <ArrowUpRight size={14} className="arrow-up-right" />
             </a>

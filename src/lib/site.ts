@@ -40,7 +40,7 @@ export const nav = [
 ];
 
 // Drive time from Mandwa Jetty — keep every mention of it in sync with this.
-export const mandwaDriveTime = "35–40 mins";
+export const mandwaDriveTime = "30–35 mins";
 
 // Standalone photography used outside the room / gallery data. Everything uses
 // real photography from Saya Forest Resort in Alibaug.
@@ -137,23 +137,23 @@ export const rooms: RoomCategory[] = [
     ],
   },
   {
-    slug: "villa-4bhk",
+    slug: "sereno-villa",
     name: "Sereno Villa",
-    categoryTag: "Grand 4BHK Estate",
-    tagline: "Sprawling 4-bedroom private estate with secluded forest lawn & private lounge",
+    categoryTag: "Grand 3BHK Estate",
+    tagline: "Sprawling 3-bedroom private estate with secluded forest lawn & private lounge",
     description:
-      "A lavish private sanctuary created for multi-generational families and close celebrations. Spanning over 3,200 sq.ft, this standalone villa features four expansive ensuite bedrooms, a grand double-height living parlor, dining pavilion, private forest garden lawn, and an exclusive poolside lounge.",
+      "A lavish private sanctuary created for multi-generational families and close celebrations. Spanning over 3,200 sq.ft, this standalone villa features three expansive ensuite bedrooms, a grand double-height living parlor, dining pavilion, private forest garden lawn, and an exclusive poolside lounge.",
     size: "3,200 sq.ft",
-    sleeps: "Up to 10 Guests (4 Suites)",
-    bedType: "4 King Master Suites",
+    sleeps: "Up to 8 Guests (3 Suites)",
+    bedType: "3 King Master Suites",
     view: "Private Forest Estate & Manicured Lawn",
     amenities: [
-      "4 Ensuite master bedrooms",
+      "3 Ensuite master bedrooms",
       "Expansive central living pavilion",
       "Private forest lawn & outdoor lounge",
       "Dedicated villa attendant & chef",
       "Barbecue & bonfire lawn setup",
-      "Private dining area for 10",
+      "Private dining area for 8",
       "Direct pool & sun deck access",
       "Full pantry & espresso bar",
     ],
@@ -215,7 +215,7 @@ export const rooms: RoomCategory[] = [
   {
     slug: "one-bed-suite",
     name: "Privè Suite",
-    categoryTag: "1 BHK Forest Suite",
+    categoryTag: "1 BHK Private Suite",
     tagline: "Spacious private suite featuring a distinct living parlor and canopy balcony",
     description:
       "An intimate yet grand retreat for couples or solo rejuvenators. Featuring a dedicated living room with cozy reading nooks, an opulent master bedroom, and a deep private sit-out balcony that gazes directly into the verdant tree canopy.",
@@ -335,7 +335,7 @@ export const experienceHighlights: ExperienceHighlight[] = [
     image: "/images/resort/forest-bistro.jpg",
   },
   {
-    title: "Forest Nook",
+    title: "The Forest Nook",
     category: "Games & Leisure",
     description:
       "A breezy hillside games terrace with billiards, foosball, chess, and carrom overlooking the surrounding hills.",
@@ -402,8 +402,8 @@ export const galleryImages = [
   },
   {
     src: "/images/resort/forest-nook.jpg",
-    caption: "Forest Nook hillside terrace with billiards, foosball, chess & carrom",
-    tag: "Forest Nook",
+    caption: "The Forest Nook hillside terrace with billiards, foosball, chess & carrom",
+    tag: "The Forest Nook",
   },
   {
     src: "/images/resort/sunset-balcony.jpg",
@@ -439,29 +439,34 @@ export const galleryImages = [
 
 export const nearbyPlaces = [
   {
-    name: "Mandwa Jetty",
-    distance: mandwaDriveTime,
-    detail: "Speedboats & M2M Ferries from Gateway of India, Mumbai",
+    name: "Kanakeshwar Forest & Temple",
+    distance: "12–15 mins",
+    detail: "~6.5 km · Scenic hilltop shrine, forest steps & panoramic hill views",
   },
   {
     name: "Kihim Beach",
-    distance: "7 mins",
-    detail: "Lush shoreline, coconut woods & tranquil sunsets",
-  },
-  {
-    name: "Awas Beach",
-    distance: "10 mins",
-    detail: "Secluded golden sand beach, ideal for quiet morning walks",
+    distance: "15–20 mins",
+    detail: "~9 km · Lush shoreline, coconut woods & tranquil sunsets",
   },
   {
     name: "Alibaug Town & Kolaba Fort",
-    distance: "18 mins",
-    detail: "Historic sea fort, local spice bazaars and coastal shopping",
+    distance: "20–25 mins",
+    detail: "~12.5 km · Historic sea fort, local spice bazaars & coastal shopping",
   },
   {
     name: "Varsoli Beach",
-    distance: "14 mins",
-    detail: "Watersports, coastal shacks, and long white sand stretch",
+    distance: "20–25 mins",
+    detail: "~13 km · Watersports, coastal shacks & long white sand stretch",
+  },
+  {
+    name: "Awas Beach",
+    distance: "20–25 mins",
+    detail: "~14 km · Secluded golden sand beach, ideal for quiet morning walks",
+  },
+  {
+    name: "Mandwa Jetty",
+    distance: mandwaDriveTime,
+    detail: "~19 km · Speedboats & M2M Ferries from Gateway of India, Mumbai",
   },
 ];
 

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { rooms, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function ForestSuiteShowcase() {
   const suite = rooms.find((r) => r.slug === "forest-suite")!;
@@ -110,6 +111,7 @@ export default function ForestSuiteShowcase() {
                 rel="noopener noreferrer"
                 className="btn btn-gold flex-1"
               >
+                <WhatsAppIcon size={16} />
                 <span>Reserve the Forest Suite</span>
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>

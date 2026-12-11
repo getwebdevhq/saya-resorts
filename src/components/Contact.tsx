@@ -1,12 +1,21 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Mail, MessageCircle, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
+import { useState, type ComponentType, type FormEvent } from "react";
+import { ArrowUpRight, Mail, Phone, ShieldCheck } from "lucide-react";
 import { guestOptions, property, rooms, waLink } from "@/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
-const contactOptions: { icon: LucideIcon; label: string; value: string; href: string; external?: boolean }[] = [
+const contactOptions: {
+  icon: ComponentType<{ size?: number; className?: string }>;
+  isWhatsApp?: boolean;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+}[] = [
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
+    isWhatsApp: true,
     label: "WhatsApp Concierge · Instant Booking",
     value: `${property.phone} (Click to chat)`,
     href: waLink("Hi Saya Forest Resort! I would like to inquire about room availability."),
@@ -79,7 +88,7 @@ export default function Contact() {
             </div>
 
             <ul className="space-y-3">
-              {contactOptions.map(({ icon: Icon, label, value, href, external }) => (
+              {contactOptions.map(({ icon: Icon, isWhatsApp, label, value, href, external }) => (
                 <li key={label}>
                   <a
                     href={href}
@@ -87,7 +96,13 @@ export default function Contact() {
                     className="card group flex items-center justify-between gap-4 p-5 transition-all hover:border-forest-moss hover:shadow-lift"
                   >
                     <span className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest-card text-forest-moss">
+                      <span
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
+                          isWhatsApp
+                            ? "bg-[#25D366]/15 text-[#189b49]"
+                            : "bg-forest-card text-forest-moss"
+                        }`}
+                      >
                         <Icon size={20} aria-hidden="true" />
                       </span>
                       <span>
@@ -231,7 +246,7 @@ export default function Contact() {
                 </div>
 
                 <button type="submit" className="btn btn-primary btn-block h-14">
-                  <MessageCircle size={17} aria-hidden="true" />
+                  <WhatsAppIcon size={18} />
                   <span>Send inquiry via WhatsApp</span>
                 </button>
               </div>

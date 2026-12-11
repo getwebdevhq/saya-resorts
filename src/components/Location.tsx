@@ -1,6 +1,7 @@
 import { ArrowUpRight, MapPin, Ship } from "lucide-react";
 import { nearbyPlaces, property, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Location() {
   return (
@@ -14,8 +15,8 @@ export default function Location() {
             </>
           }
         >
-          Set in pristine forest near Kihim and Chondi in Alibaug, and easily reached by direct
-          speedboats and car ferries from Mumbai.
+          Set amidst the forested hills of Alibaug ({property.coordinates}), and easily reached by
+          direct speedboats and car ferries from Mumbai.
         </SectionHeader>
 
         <div className="mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -92,6 +93,7 @@ export default function Location() {
                 rel="noopener noreferrer"
                 className="link-arrow mt-4"
               >
+                <WhatsAppIcon size={15} className="text-[#25D366]" />
                 <span>Request ferry transfer assistance</span>
                 <ArrowUpRight size={14} />
               </a>

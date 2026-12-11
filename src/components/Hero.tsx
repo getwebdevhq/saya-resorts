@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, BedDouble, CalendarDays, Users } from "lucide-react";
 import { guestOptions, mandwaDriveTime, photos, property, rooms, waLink } from "@/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Hero() {
   const [selectedCategory, setSelectedCategory] = useState("forest-suite");
@@ -53,6 +54,7 @@ Please share availability and photos.`;
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 font-semibold text-forest-moss hover:underline"
             >
+              <WhatsAppIcon size={15} className="text-[#25D366]" />
               <span>WhatsApp: {property.phone}</span>
             </a>
             <span>·</span>
@@ -172,6 +174,7 @@ Please share availability and photos.`;
           </div>
 
           <button type="submit" className="btn btn-primary mt-1 md:mt-0">
+            <WhatsAppIcon size={16} />
             <span>Check availability</span>
             <ArrowDownRight size={15} className="arrow-down-right" />
           </button>

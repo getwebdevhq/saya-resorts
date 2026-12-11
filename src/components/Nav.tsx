@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, property, waLink } from "@/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const RESERVE_MESSAGE =
   "Hi! I would like to check room rates and availability at Saya Forest Resort, Alibaug.";
@@ -103,6 +104,7 @@ export default function Nav() {
             rel="noopener noreferrer"
             className="btn btn-primary btn-sm hidden sm:inline-flex"
           >
+            <WhatsAppIcon size={15} />
             <span>Reserve a stay</span>
             <ArrowUpRight size={14} className="arrow-up-right" />
           </a>
@@ -147,6 +149,7 @@ export default function Nav() {
               rel="noopener noreferrer"
               className="btn btn-primary btn-block mt-6"
             >
+              <WhatsAppIcon size={16} />
               <span>Reserve on WhatsApp</span>
               <ArrowUpRight size={14} className="arrow-up-right" />
             </a>

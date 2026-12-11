@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import "./globals.css";
 
 // Self-hosted variable sans font (every weight from one file, no build-time network fetch).
@@ -32,13 +33,13 @@ const serif = localFont({
 export const metadata: Metadata = {
   title: "Saya Forest Resort, Alibaug — Luxury Forest Sanctuary & Suites",
   description:
-    "Saya Forest Resort is a serene luxury forest retreat in Alibaug. Featuring signature Forest Suites, private 4BHK villas, and curated rooms immersed in ancient trees. Check live availability on WhatsApp.",
+    "Saya Forest Resort is a serene luxury forest retreat in Alibaug. Featuring signature Forest Suites, private 3BHK villas, and curated rooms immersed in ancient trees. Check live availability on WhatsApp.",
   keywords: [
     "Saya Forest Resort Alibaug",
     "Forest Suite Alibaug",
     "luxury resort Alibaug",
     "forest resort near Mumbai",
-    "4BHK villa Alibaug",
+    "3BHK villa Alibaug",
     "Mandwa jetty resorts",
   ],
   icons: {
@@ -59,6 +60,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-forest-bg font-sans text-forest-text selection:bg-forest-green selection:text-forest-bg">
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { nav, property, rooms, waLink } from "@/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Footer() {
   return (
@@ -24,6 +25,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="btn btn-gold btn-sm"
               >
+                <WhatsAppIcon size={15} />
                 <span>WhatsApp: {property.phone}</span>
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>

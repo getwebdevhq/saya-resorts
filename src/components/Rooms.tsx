@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { rooms, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const PREVIEW_COUNT = 4;
 
@@ -226,6 +227,7 @@ export default function Rooms() {
                         rel="noopener noreferrer"
                         className={`btn flex-1 ${isCrown ? "btn-gold" : "btn-primary"}`}
                       >
+                        <WhatsAppIcon size={16} />
                         <span>Check availability</span>
                         <ArrowUpRight size={14} className="arrow-up-right" />
                       </a>
