@@ -6,15 +6,15 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { rooms, waLink } from "@/lib/site";
 import SectionHeader from "./SectionHeader";
 
-export default function ChaletShowcase() {
-  const chalet = rooms.find((r) => r.slug === "forest-chalet")!;
+export default function ForestSuiteShowcase() {
+  const suite = rooms.find((r) => r.slug === "forest-suite")!;
   const [activeImg, setActiveImg] = useState(0);
 
-  const images = chalet.gallery.slice(0, 3);
+  const images = suite.gallery.slice(0, 3);
   const current = images[activeImg];
 
   return (
-    <section id="chalets" className="section on-dark bg-forest-dark text-white">
+    <section id="forest-suites" className="section on-dark bg-forest-dark text-white">
       {/* Ambient light behind the content */}
       <div className="pointer-events-none absolute -right-48 top-1/4 h-96 w-96 rounded-full bg-forest-moss/30 blur-3xl" />
       <div className="pointer-events-none absolute -left-48 bottom-10 h-96 w-96 rounded-full bg-forest-gold/15 blur-3xl" />
@@ -24,22 +24,8 @@ export default function ChaletShowcase() {
           eyebrow="Highest room category on property"
           title={
             <>
-              The signature <em className="italic-serif">Forest Chalet</em>
+              The signature <em className="italic-serif">Forest Suite</em>
             </>
-          }
-          aside={
-            <div className="lg:text-right">
-              <p className="label">Exclusive tariff</p>
-              <p className="mt-2 font-display text-4xl font-medium tracking-[-0.04em] text-forest-gold-soft">
-                ₹{chalet.price.toLocaleString("en-IN")}
-                <span className="ml-2 text-sm font-normal tracking-normal text-white/60">
-                  / night
-                </span>
-              </p>
-              <p className="mt-1 text-xs text-white/60">
-                Includes artisanal forest breakfast &amp; butler
-              </p>
-            </div>
           }
         />
 
@@ -50,7 +36,7 @@ export default function ChaletShowcase() {
               <Image
                 key={current.src}
                 src={current.src}
-                alt={current.caption}
+                alt={current.caption || suite.name}
                 fill
                 sizes="(min-width: 1024px) 58vw, 100vw"
                 className="object-cover"
@@ -58,9 +44,13 @@ export default function ChaletShowcase() {
               <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/80 via-transparent to-transparent" />
 
               <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4">
-                <span className="tag glass-dark text-xs font-normal normal-case tracking-normal text-white/90">
-                  {current.caption}
-                </span>
+                {current.caption ? (
+                  <span className="tag glass-dark text-xs font-normal normal-case tracking-normal text-white/90">
+                    {current.caption}
+                  </span>
+                ) : (
+                  <span />
+                )}
                 <span className="shrink-0 text-xs font-semibold tabular-nums text-forest-gold">
                   {String(activeImg + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
                 </span>
@@ -91,18 +81,18 @@ export default function ChaletShowcase() {
           <div className="space-y-9 lg:col-span-5">
             <div className="reveal">
               <p className="eyebrow">Architectural sanctuary</p>
-              <h3 className="h-card mt-4">{chalet.tagline}</h3>
-              <p className="lead mt-4 text-[0.9375rem]">{chalet.description}</p>
+              <h3 className="h-card mt-4">{suite.tagline}</h3>
+              <p className="lead mt-4 text-[0.9375rem]">{suite.description}</p>
             </div>
 
             <dl className="grid grid-cols-3 divide-x divide-white/10 rounded-card border border-white/15 bg-white/5 py-4">
               <div className="px-4">
                 <dt className="label">Space</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-white">{chalet.size}</dd>
+                <dd className="mt-1.5 text-sm font-semibold text-white">{suite.size}</dd>
               </div>
               <div className="px-4">
                 <dt className="label">Occupancy</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-white">{chalet.sleeps}</dd>
+                <dd className="mt-1.5 text-sm font-semibold text-white">{suite.sleeps}</dd>
               </div>
               <div className="px-4">
                 <dt className="label">View</dt>
@@ -111,9 +101,9 @@ export default function ChaletShowcase() {
             </dl>
 
             <div>
-              <p className="label">Signature chalet inclusions</p>
+              <p className="label">Signature suite inclusions</p>
               <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {chalet.amenities.slice(0, 6).map((item) => (
+                {suite.amenities.slice(0, 6).map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-white/85">
                     <CheckCircle2
                       size={16}
@@ -129,17 +119,17 @@ export default function ChaletShowcase() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={waLink(
-                  "Hi! I would like to reserve the Forest Chalet (Highest Category) at Saya Forest Resort Alibaug. Please share available dates and special tariff.",
+                  "Hi! I would like to reserve the Forest Suite (Highest Category) at Saya Forest Resort Alibaug. Please share available dates.",
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-gold flex-1"
               >
-                <span>Reserve the Forest Chalet</span>
+                <span>Reserve the Forest Suite</span>
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>
               <a href="#contact" className="btn btn-outline-light">
-                Inquire rates
+                Inquire now
               </a>
             </div>
           </div>

@@ -29,7 +29,7 @@ const contactOptions: { icon: LucideIcon; label: string; value: string; href: st
 export default function Contact() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [category, setCategory] = useState("forest-chalet");
+  const [category, setCategory] = useState("forest-suite");
   const [dates, setDates] = useState("");
   const [guests, setGuests] = useState("2 Guests");
   const [notes, setNotes] = useState("");
@@ -48,7 +48,7 @@ export default function Contact() {
       guests && `• Guests: ${guests}`,
       notes && `• Special Requests: ${notes}`,
       ``,
-      `Please confirm live availability and current tariff.`,
+      `Please confirm live availability.`,
     ].filter(Boolean);
 
     window.open(waLink(messageLines.join("\n")), "_blank", "noopener,noreferrer");
@@ -73,8 +73,8 @@ export default function Contact() {
                 Begin your journey <em className="italic-serif">into the trees</em>
               </h2>
               <p className="lead mt-6">
-                Direct bookings enjoy our guaranteed best tariff, complimentary breakfast, flexible
-                cancellation assistance and personalised chalet concierge support.
+                Direct bookings enjoy complimentary breakfast, flexible
+                cancellation assistance and personalised suite concierge support.
               </p>
             </div>
 

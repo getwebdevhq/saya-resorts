@@ -8,7 +8,7 @@ export const property = {
   fullName: "Saya Forest Resort, Alibaug",
   tagline: "Where the forest canopy cradles quiet luxury.",
   taglineLong:
-    "A serene forest sanctuary in Alibaug. Every room opens up to living forest vistas, crowned by our signature Forest Chalets.",
+    "A serene forest sanctuary in Alibaug. Every room opens up to living forest vistas, crowned by our signature Forest Suites.",
   location: "Alibaug, Maharashtra",
   address: "Saya Forest Resort, Chondi-Kihim Road, Alibaug, Maharashtra 402201",
   phone: "+91 98199 78008",
@@ -29,7 +29,7 @@ export function waLink(message: string) {
 // Short labels so the pill navigation fits on one line at every width.
 export const nav = [
   { label: "Story", href: "#story" },
-  { label: "Chalets", href: "#chalets" },
+  { label: "Suites", href: "#forest-suites" },
   { label: "Stays", href: "#rooms" },
   { label: "Experience", href: "#experience" },
   { label: "Gallery", href: "#gallery" },
@@ -69,7 +69,6 @@ export type RoomCategory = {
   isCrownJewel?: boolean;
   tagline: string;
   description: string;
-  price: number;
   size: string;
   sleeps: string;
   bedType: string;
@@ -83,14 +82,13 @@ export type RoomCategory = {
 
 export const rooms: RoomCategory[] = [
   {
-    slug: "forest-chalet",
-    name: "Forest Chalet",
+    slug: "forest-suite",
+    name: "Forest Suite",
     categoryTag: "Crown Jewel • Highest Category",
     isCrownJewel: true,
     tagline: "Suspended amidst the forest canopy with panoramic glass & private sundeck",
     description:
-      "Our most exclusive architectural masterpiece. Elevated among ancient trees, each standalone Forest Chalet features towering vaulted ceilings, raw Scandinavian timber craftsmanship, expansive floor-to-ceiling glass walls, a private cantilevered forest deck, an open-air soaking bath, and dedicated butler concierge service.",
-    price: 14500,
+      "Our most exclusive architectural masterpiece. Elevated among ancient trees, each standalone Forest Suite features towering vaulted ceilings, raw Scandinavian timber craftsmanship, expansive floor-to-ceiling glass walls, a private cantilevered forest deck, an open-air soaking bath, and dedicated butler concierge service.",
     size: "880 sq.ft",
     sleeps: "2 Adults (+ 1 Child)",
     bedType: "California King Handcrafted Bed",
@@ -100,9 +98,9 @@ export const rooms: RoomCategory[] = [
       "Private cantilevered timber deck",
       "Open-air forest soaking tub",
       "Raindance outdoor shower",
-      "Dedicated 24/7 chalet butler",
+      "Dedicated 24/7 suite butler",
       "Curated artisanal forest mini-bar",
-      "In-chalet champagne breakfast",
+      "In-suite champagne breakfast",
       "Starlink high-speed Wi-Fi",
     ],
     features: [
@@ -132,18 +130,17 @@ export const rooms: RoomCategory[] = [
       },
       {
         src: "/images/categories/forest-suite/soaking-bath.jpg",
-        caption: "En-suite soaking bathtub beneath warm timber ceilings",
+        caption: "",
       },
     ],
   },
   {
     slug: "villa-4bhk",
-    name: "Villa 4BHK",
-    categoryTag: "Sereno Villa • Grand 4BHK Estate",
+    name: "Sereno Villa",
+    categoryTag: "Grand 4BHK Estate",
     tagline: "Sprawling 4-bedroom private estate with secluded forest lawn & private lounge",
     description:
       "A lavish private sanctuary created for multi-generational families and close celebrations. Spanning over 3,200 sq.ft, this standalone villa features four expansive ensuite bedrooms, a grand double-height living parlor, dining pavilion, private forest garden lawn, and an exclusive poolside lounge.",
-    price: 32000,
     size: "3,200 sq.ft",
     sleeps: "Up to 10 Guests (4 Suites)",
     bedType: "4 King Master Suites",
@@ -205,11 +202,11 @@ export const rooms: RoomCategory[] = [
       },
       {
         src: "/images/categories/sereno-villa/villa-soaking-bath.jpg",
-        caption: "Sunken soaking tub and dual rain showers",
+        caption: "",
       },
       {
         src: "/images/categories/sereno-villa/villa-bath.jpg",
-        caption: "En-suite bath and vanity",
+        caption: "",
       },
     ],
   },
@@ -220,7 +217,6 @@ export const rooms: RoomCategory[] = [
     tagline: "Two interconnected luxury master bedrooms connected by an airy forest parlor",
     description:
       "Generously designed for families or friends traveling together. The Two Bed Suite provides the perfect balance of togetherness and private retreat, featuring two private master suites, an expansive central lounge, and wide sliding glass doors framing sweeping forest panoramas.",
-    price: 11000,
     size: "1,150 sq.ft",
     sleeps: "4 to 5 Guests",
     bedType: "2 King Plush Beds",
@@ -258,18 +254,17 @@ export const rooms: RoomCategory[] = [
       },
       {
         src: "/images/categories/forest-suite/soaking-bath.jpg",
-        caption: "En-suite bath with soaking tub and rain shower",
+        caption: "",
       },
     ],
   },
   {
     slug: "one-bed-suite",
-    name: "One Bed Suite",
-    categoryTag: "Privè Suite • 1 BHK Forest Suite",
+    name: "Privè Suite",
+    categoryTag: "1 BHK Forest Suite",
     tagline: "Spacious private suite featuring a distinct living parlor and canopy balcony",
     description:
       "An intimate yet grand retreat for couples or solo rejuvenators. Featuring a dedicated living room with cozy reading nooks, an opulent master bedroom, and a deep private sit-out balcony that gazes directly into the verdant tree canopy.",
-    price: 7800,
     size: "680 sq.ft",
     sleeps: "2 to 3 Guests",
     bedType: "1 Grand King Bed + Daybed",
@@ -307,18 +302,17 @@ export const rooms: RoomCategory[] = [
       },
       {
         src: "/images/categories/prive-suite/prive-bath.jpg",
-        caption: "Timber-ceiling en-suite rain shower",
+        caption: "",
       },
     ],
   },
   {
     slug: "deluxe-room",
-    name: "Deluxe Room",
-    categoryTag: "Grove Cottages • Forest View Deluxe",
+    name: "Grove Cottages",
+    categoryTag: "Forest View Deluxe",
     tagline: "Serene nature-immersed room with private garden patio and organic textures",
     description:
-      "Intelligently appointed and immersed in natural quietude. The Deluxe Room features polished stone floors, warm timber millwork, and expansive windows that look straight out into the resort's lush forest grove.",
-    price: 5500,
+      "Intelligently appointed and immersed in natural quietude. Grove Cottages feature polished stone floors, warm timber millwork, and expansive windows that look straight out into the resort's lush forest grove.",
     size: "420 sq.ft",
     sleeps: "2 Guests",
     bedType: "1 King or Twin Plush Beds",
@@ -356,7 +350,7 @@ export const rooms: RoomCategory[] = [
       },
       {
         src: "/images/categories/groove-cottages/cottage-bath.jpg",
-        caption: "Modern en-suite rain shower",
+        caption: "",
       },
     ],
   },
@@ -423,8 +417,8 @@ export const amenitiesList = [
     icon: "ship",
   },
   {
-    name: "In-Chalet Butler Service",
-    desc: "Exclusive for Forest Chalet & Villa",
+    name: "In-Suite Butler Service",
+    desc: "Exclusive for Forest Suite & Villa",
     icon: "bell",
   },
   {

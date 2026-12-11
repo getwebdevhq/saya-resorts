@@ -9,7 +9,7 @@ const highlights = [
   },
   {
     title: "Five curated living categories",
-    body: "From couples seeking restorative silence in our Deluxe Rooms, to multi-family celebrations in the 4BHK Villa, and the ultimate forest immersion in the standalone Forest Chalet.",
+    body: "From couples seeking restorative silence in our Grove Cottages, to multi-family celebrations in the Sereno Villa, and the ultimate forest immersion in the standalone Forest Suite.",
   },
   {
     title: `${mandwaDriveTime} from Mandwa Jetty`,
@@ -51,11 +51,11 @@ export default function Story() {
             <div className="card absolute -bottom-8 -right-6 hidden max-w-xs p-6 shadow-lift sm:block xl:-right-8">
               <p className="eyebrow">The crown jewel</p>
               <p className="mt-3 text-sm font-medium leading-snug text-forest-dark">
-                Private elevated Forest Chalets suspended in the trees — Alibaug’s highest category
+                Private elevated Forest Suites suspended in the trees — Alibaug’s highest category
                 room.
               </p>
-              <a href="#chalets" className="link-arrow mt-4">
-                Discover the chalets <ArrowUpRight size={14} />
+              <a href="#forest-suites" className="link-arrow mt-4">
+                Discover the suites <ArrowUpRight size={14} />
               </a>
             </div>
           </div>

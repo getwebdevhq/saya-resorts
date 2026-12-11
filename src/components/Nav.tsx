@@ -61,7 +61,9 @@ export default function Nav() {
         <a
           href="#home"
           aria-label="Saya Forest Resort, Alibaug — back to top"
-          className="group flex items-center transition-transform duration-300 hover:scale-[1.02]"
+          className={`group flex items-center transition-all duration-300 hover:scale-[1.02] ${
+            scrolled || open ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
         >
           <img
             src={property.logo}

@@ -30,12 +30,12 @@ const serif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Saya Forest Resort, Alibaug — Luxury Forest Sanctuary & Chalets",
+  title: "Saya Forest Resort, Alibaug — Luxury Forest Sanctuary & Suites",
   description:
-    "Saya Forest Resort is a serene luxury forest retreat in Alibaug. Featuring signature Forest Chalets, private 4BHK villas, and suites immersed in ancient trees. Check live availability on WhatsApp.",
+    "Saya Forest Resort is a serene luxury forest retreat in Alibaug. Featuring signature Forest Suites, private 4BHK villas, and curated rooms immersed in ancient trees. Check live availability on WhatsApp.",
   keywords: [
     "Saya Forest Resort Alibaug",
-    "Forest Chalet Alibaug",
+    "Forest Suite Alibaug",
     "luxury resort Alibaug",
     "forest resort near Mumbai",
     "4BHK villa Alibaug",

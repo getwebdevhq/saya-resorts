@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Story from "@/components/Story";
-import ChaletShowcase from "@/components/ChaletShowcase";
+import ForestSuiteShowcase from "@/components/ForestSuiteShowcase";
 import Rooms from "@/components/Rooms";
 import Amenities from "@/components/Amenities";
 import Gallery from "@/components/Gallery";
@@ -16,7 +16,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Story />
-        <ChaletShowcase />
+        <ForestSuiteShowcase />
         <Rooms />
         <Amenities />
         <Gallery />

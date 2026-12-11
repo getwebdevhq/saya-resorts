@@ -6,19 +6,19 @@ import { ArrowDownRight, ArrowUpRight, BedDouble, CalendarDays, Users } from "lu
 import { guestOptions, mandwaDriveTime, photos, property, rooms, waLink } from "@/lib/site";
 
 export default function Hero() {
-  const [selectedCategory, setSelectedCategory] = useState("forest-chalet");
+  const [selectedCategory, setSelectedCategory] = useState("forest-suite");
   const [dates, setDates] = useState("");
   const [guests, setGuests] = useState("2 Guests");
 
   function handleBookingInquiry(e: FormEvent) {
     e.preventDefault();
     const chosenRoom = rooms.find((r) => r.slug === selectedCategory);
-    const roomName = chosenRoom ? chosenRoom.name : "Forest Chalet";
+    const roomName = chosenRoom ? chosenRoom.name : "Forest Suite";
     const message = `Hi Saya Forest Resort! I would like to check availability and rates for:
 • Room: ${roomName} (${chosenRoom?.categoryTag || ""})
 • Preferred Dates: ${dates || "Flexible dates"}
 • Number of Guests: ${guests}
-Please share current tariff and photos.`;
+Please share availability and photos.`;
     window.open(waLink(message), "_blank", "noopener,noreferrer");
   }
 
@@ -30,9 +30,9 @@ Please share current tariff and photos.`;
           {/* Three tiny captions, as in the editorial reference */}
           <div className="grid grid-cols-2 gap-4 text-xs leading-snug text-forest-dark sm:grid-cols-3 md:text-sm">
             <p>
-              Forest chalets,
+              Forest suites,
               <br />
-              villas &amp; suites
+              villas &amp; rooms
             </p>
             <p className="hidden text-center sm:block">
               Every room opens
@@ -46,36 +46,19 @@ Please share current tariff and photos.`;
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 md:mt-8">
-            <div className="flex items-center gap-3.5 rounded-full border border-forest-gold/30 bg-white/70 px-4 py-2 backdrop-blur-md shadow-soft">
-              <img
-                src={property.logo}
-                alt="Saya Forest Resort Logo"
-                className="h-7 w-auto object-contain"
-              />
-              <div className="flex flex-col text-left">
-                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest-gold-ink">
-                  Sanctuary Reservations
-                </span>
-                <span className="text-xs font-semibold text-forest-dark">
-                  Alibaug, Maharashtra
-                </span>
-              </div>
-            </div>
-            <div className="hidden sm:flex items-center gap-3 text-xs font-medium text-forest-muted">
-              <a
-                href={waLink("Hi Saya Forest Resort! I would like to check availability.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 font-semibold text-forest-moss hover:underline"
-              >
-                <span>WhatsApp: {property.phone}</span>
-              </a>
-              <span>·</span>
-              <a href={`mailto:${property.email}`} className="hover:underline">
-                {property.email}
-              </a>
-            </div>
+          <div className="mt-6 hidden items-center justify-end gap-3 text-xs font-medium text-forest-muted sm:flex md:mt-8">
+            <a
+              href={waLink("Hi Saya Forest Resort! I would like to check availability.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 font-semibold text-forest-moss hover:underline"
+            >
+              <span>WhatsApp: {property.phone}</span>
+            </a>
+            <span>·</span>
+            <a href={`mailto:${property.email}`} className="hover:underline">
+              {property.email}
+            </a>
           </div>
 
           <h1 className="mt-4 md:mt-6">
@@ -101,8 +84,8 @@ Please share current tariff and photos.`;
 
           <div className="container-page absolute inset-x-0 bottom-16 flex flex-col gap-5 md:bottom-20 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-wrap gap-2.5">
-              <a href="#chalets" className="btn btn-gold btn-sm">
-                <span>Explore the chalet</span>
+              <a href="#forest-suites" className="btn btn-gold btn-sm">
+                <span>Explore the suite</span>
                 <ArrowUpRight size={14} className="arrow-up-right" />
               </a>
               <a href="#rooms" className="btn btn-glass btn-sm">

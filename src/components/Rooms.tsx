@@ -49,7 +49,7 @@ export default function Rooms() {
           }
         >
           Every category at Saya Forest Resort was designed to dissolve the boundary between
-          interior and wilderness. Rates include daily artisanal breakfast.
+          interior and wilderness. Every stay includes daily artisanal breakfast.
         </SectionHeader>
 
         <div className="mt-10 flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter stays">
@@ -100,7 +100,7 @@ export default function Rooms() {
                     <Image
                       key={activePhoto.src}
                       src={activePhoto.src}
-                      alt={activePhoto.caption}
+                      alt={activePhoto.caption || room.name}
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -147,9 +147,13 @@ export default function Rooms() {
                     )}
 
                     <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
-                      <p className="text-xs leading-snug text-white/90 drop-shadow-sm">
-                        {activePhoto.caption}
-                      </p>
+                      {activePhoto.caption ? (
+                        <p className="text-xs leading-snug text-white/90 drop-shadow-sm">
+                          {activePhoto.caption}
+                        </p>
+                      ) : (
+                        <span />
+                      )}
                       {gallery.length > 1 && (
                         <div className="flex shrink-0 items-center gap-1.5" role="group" aria-label={`${room.name} photos`}>
                           {gallery.map((g, idx) => (
@@ -176,17 +180,9 @@ export default function Rooms() {
                   {/* Details */}
                   <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6 lg:p-12">
                     <div>
-                      <div className="rule flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-start">
-                        <div>
-                          <p className="eyebrow">Stay 0{number}</p>
-                          <h3 className="h-title mt-3">{room.name}</h3>
-                        </div>
-                        <div className="shrink-0 sm:text-right">
-                          <p className="font-display text-3xl font-medium tracking-[-0.04em] text-forest-dark">
-                            ₹{room.price.toLocaleString("en-IN")}
-                          </p>
-                          <p className="label mt-1">per night · breakfast incl.</p>
-                        </div>
+                      <div className="rule border-b pb-6">
+                        <p className="eyebrow">Stay 0{number}</p>
+                        <h3 className="h-title mt-3">{room.name}</h3>
                       </div>
 
                       <p className="mt-6 text-base font-medium leading-snug text-forest-moss">
@@ -257,7 +253,7 @@ export default function Rooms() {
                         rel="noopener noreferrer"
                         className={`btn flex-1 ${isCrown ? "btn-gold" : "btn-primary"}`}
                       >
-                        <span>Check live rates</span>
+                        <span>Check availability</span>
                         <ArrowUpRight size={14} className="arrow-up-right" />
                       </a>
                       <a href="#contact" className="btn btn-outline">
