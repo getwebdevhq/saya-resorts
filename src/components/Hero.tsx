@@ -65,26 +65,28 @@ Please share availability and photos.`;
 
           <h1 className="relative z-20 mt-4 flex justify-center md:mt-6">
             <Image
-              src={property.wordmark}
+              src={property.logo}
               alt="Saya Forest Resort, Alibaug"
-              width={1024}
-              height={308}
+              width={911}
+              height={572}
               priority
-              className="h-auto w-full max-w-[min(100%,56rem)] select-none object-contain drop-shadow-[0_10px_28px_rgba(14,29,21,0.12)]"
+              className="h-auto w-full max-w-[18rem] sm:max-w-[24rem] lg:max-w-[28rem] select-none object-contain drop-shadow-[0_10px_28px_rgba(14,29,21,0.12)]"
             />
           </h1>
         </div>
 
-        {/* Photo — its top edge fades so the wordmark seems to rise from the mist */}
+        {/* Video — its top edge fades so the wordmark seems to rise from the mist */}
         <div className="relative z-10 -mt-[clamp(1.25rem,4.5vw,4.5rem)] h-[26rem] sm:h-[32rem] lg:h-[40rem]">
-          <Image
-            src={photos.hero}
-            alt="Panoramic corner-glass forest suite overlooking lush greenery and Alibaug hills"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            className="mist-top object-cover object-[50%_45%]"
+          <video
+            src="/videos/hero.mp4"
+            poster={photos.hero}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Saya Forest Resort, Alibaug hero video"
+            className="mist-top h-full w-full object-cover object-[50%_45%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/70 via-forest-dark/10 to-transparent" />
 
